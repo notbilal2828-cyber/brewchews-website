@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24140f">
+  <meta name="description" content="Order your Brewchews favourites in Kharadi, Pune.">
+  <title>Order online — Brewchews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> OPEN EVERY EVENING <span>6:00 PM — 11:30 PM</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="Brewchews home"><img src="assets/brewchews-logo.jpg" alt="Brewchews logo"><span>brewchews</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#menu">The menu</a><a href="orders.html" aria-current="page">Orders</a><a href="index.html#story">The spot</a><a href="index.html#visit">Find us</a>
+      <a class="nav-cta" href="https://wa.me/918788587979" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a>
+    </nav>
+    <div class="site-controls" aria-label="Display and language settings">
+      <button class="utility-btn" id="theme-toggle" type="button">◐ <span>Dark</span></button>
+      <button class="utility-btn" id="language-toggle" type="button">हि <span>हिन्दी</span></button>
+    </div>
+  </header>
+
+  <main class="orders-main">
+    <section class="orders-intro">
+      <div class="eyebrow dark-eyebrow">FRESH CRAVINGS, JUST A FEW TAPS AWAY</div>
+      <h1>Build your <em>order.</em></h1>
+      <p>Choose your favourites, set the quantities and send your order straight to Brewchews on WhatsApp.</p>
+      <a class="back-link" href="index.html">← Back to Brewchews</a>
+    </section>
+    <section class="order-layout">
+      <div class="order-catalog">
+        <div class="order-toolbar"><h2>The menu</h2><input id="item-search" type="search" placeholder="Search the menu…" aria-label="Search menu items"></div>
+        <div class="order-category-tabs" role="tablist" aria-label="Order categories">
+          <button class="order-filter active" data-filter="all">All</button>
+          <button class="order-filter" data-filter="beverages">Beverages</button>
+          <button class="order-filter" data-filter="waffles">Waffles</button>
+          <button class="order-filter" data-filter="momos">Momos</button>
+          <button class="order-filter" data-filter="fries">Fries</button>
+        </div>
+        <div id="order-items" class="order-items" aria-live="polite"></div>
+      </div>
+      <aside class="cart-card" id="cart">
+        <div class="cart-heading"><div><div class="card-kicker">YOUR CRAVINGS</div><h2>Your cart <span id="cart-count">0</span></h2></div><span class="cart-symbol">🛍</span></div>
+        <div id="cart-lines" class="cart-lines"><p class="empty-cart">Your cart is empty. Add something delicious.</p></div>
+        <div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+        <form id="checkout-form" class="checkout-form">
+          <h3>Your details</h3>
+          <label>Name<input name="customerName" autocomplete="name" required maxlength="60" placeholder="Your name"></label>
+          <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+() -]{8,18}" placeholder="Your contact number"></label>
+          <label>Special instructions <span>(optional)</span><textarea name="notes" rows="3" maxlength="300" placeholder="Any preferences or notes?"></textarea></label>
+          <button class="button button-dark checkout-button" type="submit" id="place-order">Send order on WhatsApp <span>↗</span></button>
+          <p class="checkout-note">Your WhatsApp app will open with the order ready to send. Your order is placed once you press Send.</p>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+      </aside>
+    </section>
+  </main>
+  <footer class="footer"><a class="footer-brand" href="index.html">brewchews<span>☺</span></a><p>Good food. Good mood. See you after six.</p><div class="footer-bottom"><span>© <span id="year"></span> Brewchews, Kharadi.</span><span>MADE FOR THE CRAVINGS.</span><a href="index.html#home">BACK TO HOME ↑</a></div></footer>
+  <script src="orders.js"></script>
+</body>
+</html>
